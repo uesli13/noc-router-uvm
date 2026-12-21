@@ -1,10 +1,10 @@
-# SimVision Command Script (Wed Oct 14 17:09:36 EEST 2026)
+# SimVision Command Script (Mon Dec 21 23:17:42 EET 2026)
 #
 # Version 25.03.s006
 #
 # You can restore this configuration with:
 #
-#      xrun -64bit -uvm -sv +incdir+../../DUT_Design/RTL +incdir+../../DUT_Design/Packages +incdir+../../DUT_Design/Interfaces +incdir+../env +incdir+../seq +incdir+../tb +incdir+../tests +incdir+.. -timescale 1ns/1ps -access +rwc -linedebug -svseed random +UVM_TESTNAME=router_sanity_test +UVM_VERBOSITY=UVM_LOW -defparam tb_top.TB_X_CURRENT=1 -defparam tb_top.TB_Y_CURRENT=1 ../../DUT_Design/Packages/noc_params.sv ../../DUT_Design/Interfaces/input_block2crossbar.sv ../../DUT_Design/Interfaces/input_block2switch_allocator.sv ../../DUT_Design/Interfaces/input_block2vc_allocator.sv ../../DUT_Design/Interfaces/router2router.sv ../../DUT_Design/Interfaces/switch_allocator2crossbar.sv ../tb/router_if.sv ../../DUT_Design/RTL/circular_buffer.sv ../../DUT_Design/RTL/crossbar.sv ../../DUT_Design/RTL/input_block.sv ../../DUT_Design/RTL/input_port.sv ../../DUT_Design/RTL/mesh.sv ../../DUT_Design/RTL/node_link.sv ../../DUT_Design/RTL/rc_unit.sv ../../DUT_Design/RTL/round_robin_arbiter.sv ../../DUT_Design/RTL/router.sv ../../DUT_Design/RTL/separable_input_first_allocator.sv ../../DUT_Design/RTL/switch_allocator.sv ../../DUT_Design/RTL/vc_allocator.sv ../../DUT_Design/RTL/vc_buffer.sv ../router_pkg.sv ../tb/tb_top.sv -input /home/p/panaleko/noc-router-uvm/verif/waves/router_waves.svcf
+#      xrun -64bit -uvm -sv +incdir+../../DUT_Design/RTL +incdir+../../DUT_Design/Packages +incdir+../../DUT_Design/Interfaces +incdir+../env +incdir+../seq +incdir+../tb +incdir+../tests +incdir+.. -timescale 1ns/1ps -access +rwc -linedebug -svseed random +UVM_TESTNAME=router_port_sweep_test +UVM_VERBOSITY=UVM_LOW -defparam tb_top.TB_X_CURRENT=1 -defparam tb_top.TB_Y_CURRENT=1 -l xrun.log +TR_RECORD ../../DUT_Design/Packages/noc_params.sv ../../DUT_Design/Interfaces/input_block2crossbar.sv ../../DUT_Design/Interfaces/input_block2switch_allocator.sv ../../DUT_Design/Interfaces/input_block2vc_allocator.sv ../../DUT_Design/Interfaces/router2router.sv ../../DUT_Design/Interfaces/switch_allocator2crossbar.sv ../tb/router_if.sv ../../DUT_Design/RTL/circular_buffer.sv ../../DUT_Design/RTL/crossbar.sv ../../DUT_Design/RTL/input_block.sv ../../DUT_Design/RTL/input_port.sv ../../DUT_Design/RTL/mesh.sv ../../DUT_Design/RTL/node_link.sv ../../DUT_Design/RTL/rc_unit.sv ../../DUT_Design/RTL/round_robin_arbiter.sv ../../DUT_Design/RTL/router.sv ../../DUT_Design/RTL/separable_input_first_allocator.sv ../../DUT_Design/RTL/switch_allocator.sv ../../DUT_Design/RTL/vc_allocator.sv ../../DUT_Design/RTL/vc_buffer.sv ../router_pkg.sv ../tb/router_error_sva.sv ../tb/tb_top.sv -s -input /home/p/panaleko/noc-router-uvm/verif/sim/restore.tcl
 #
 
 
@@ -32,8 +32,121 @@ preferences set plugin-enable-waveformfrequencyplot 0
 # Simulator
 #
 database require simulator -hints {
-	simulator "xrun -64bit -uvm -sv +incdir+../../DUT_Design/RTL +incdir+../../DUT_Design/Packages +incdir+../../DUT_Design/Interfaces +incdir+../env +incdir+../seq +incdir+../tb +incdir+../tests +incdir+.. -timescale 1ns/1ps -access +rwc -linedebug -svseed random +UVM_TESTNAME=router_sanity_test +UVM_VERBOSITY=UVM_LOW -defparam tb_top.TB_X_CURRENT=1 -defparam tb_top.TB_Y_CURRENT=1 -gui ../../DUT_Design/Packages/noc_params.sv ../../DUT_Design/Interfaces/input_block2crossbar.sv ../../DUT_Design/Interfaces/input_block2switch_allocator.sv ../../DUT_Design/Interfaces/input_block2vc_allocator.sv ../../DUT_Design/Interfaces/router2router.sv ../../DUT_Design/Interfaces/switch_allocator2crossbar.sv ../tb/router_if.sv ../../DUT_Design/RTL/circular_buffer.sv ../../DUT_Design/RTL/crossbar.sv ../../DUT_Design/RTL/input_block.sv ../../DUT_Design/RTL/input_port.sv ../../DUT_Design/RTL/mesh.sv ../../DUT_Design/RTL/node_link.sv ../../DUT_Design/RTL/rc_unit.sv ../../DUT_Design/RTL/round_robin_arbiter.sv ../../DUT_Design/RTL/router.sv ../../DUT_Design/RTL/separable_input_first_allocator.sv ../../DUT_Design/RTL/switch_allocator.sv ../../DUT_Design/RTL/vc_allocator.sv ../../DUT_Design/RTL/vc_buffer.sv ../router_pkg.sv ../tb/tb_top.sv input ../waves/router_sim.tcl"
+	simulator "xrun -64bit -uvm -sv +incdir+../../DUT_Design/RTL +incdir+../../DUT_Design/Packages +incdir+../../DUT_Design/Interfaces +incdir+../env +incdir+../seq +incdir+../tb +incdir+../tests +incdir+.. -timescale 1ns/1ps -access +rwc -linedebug -svseed random +UVM_TESTNAME=router_port_sweep_test +UVM_VERBOSITY=UVM_LOW -defparam tb_top.TB_X_CURRENT=1 -defparam tb_top.TB_Y_CURRENT=1 -l xrun.log +TR_RECORD -gui ../../DUT_Design/Packages/noc_params.sv ../../DUT_Design/Interfaces/input_block2crossbar.sv ../../DUT_Design/Interfaces/input_block2switch_allocator.sv ../../DUT_Design/Interfaces/input_block2vc_allocator.sv ../../DUT_Design/Interfaces/router2router.sv ../../DUT_Design/Interfaces/switch_allocator2crossbar.sv ../tb/router_if.sv ../../DUT_Design/RTL/circular_buffer.sv ../../DUT_Design/RTL/crossbar.sv ../../DUT_Design/RTL/input_block.sv ../../DUT_Design/RTL/input_port.sv ../../DUT_Design/RTL/mesh.sv ../../DUT_Design/RTL/node_link.sv ../../DUT_Design/RTL/rc_unit.sv ../../DUT_Design/RTL/round_robin_arbiter.sv ../../DUT_Design/RTL/router.sv ../../DUT_Design/RTL/separable_input_first_allocator.sv ../../DUT_Design/RTL/switch_allocator.sv ../../DUT_Design/RTL/vc_allocator.sv ../../DUT_Design/RTL/vc_buffer.sv ../router_pkg.sv ../tb/router_error_sva.sv ../tb/tb_top.sv -s -input restore.tcl"
 }
+#
+# Groups
+#
+catch {group new -name {LOCAL downstream} -overlay 0}
+catch {group new -name {NORTH downstream} -overlay 0}
+catch {group new -name {WEST downstream} -overlay 0}
+catch {group new -name {SOUTH downstream} -overlay 0}
+catch {group new -name {EAST downstream} -overlay 0}
+catch {group new -name {LOCAL upstream} -overlay 0}
+catch {group new -name {NORTH upstream} -overlay 0}
+catch {group new -name {WEST upstream} -overlay 0}
+catch {group new -name {SOUTH upstream} -overlay 0}
+catch {group new -name {EAST upstream} -overlay 0}
+group using {LOCAL downstream}
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+    [subst  {simulator::[format {tb_top.vif_downstream_LOCAL.data}]} ] \
+    [subst  {simulator::[format {tb_top.vif_downstream_LOCAL.is_valid}]} ] \
+    [subst  {simulator::[format {tb_top.vif_downstream_LOCAL.credits[1:0]}]} ] \
+    [subst  {simulator::[format {tb_top.vif_downstream_LOCAL.is_allocatable[1:0]}]} ]
+group using {NORTH downstream}
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+    [subst  {simulator::[format {tb_top.vif_downstream_NORTH.data}]} ] \
+    [subst  {simulator::[format {tb_top.vif_downstream_NORTH.is_valid}]} ] \
+    [subst  {simulator::[format {tb_top.vif_downstream_NORTH.credits[1:0]}]} ] \
+    [subst  {simulator::[format {tb_top.vif_downstream_NORTH.is_allocatable[1:0]}]} ]
+group using {WEST downstream}
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+    [subst  {simulator::[format {tb_top.vif_downstream_WEST.data}]} ] \
+    [subst  {simulator::[format {tb_top.vif_downstream_WEST.is_valid}]} ] \
+    [subst  {simulator::[format {tb_top.vif_downstream_WEST.credits[1:0]}]} ] \
+    [subst  {simulator::[format {tb_top.vif_downstream_WEST.is_allocatable[1:0]}]} ]
+group using {SOUTH downstream}
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+    [subst  {simulator::[format {tb_top.vif_downstream_SOUTH.data}]} ] \
+    [subst  {simulator::[format {tb_top.vif_downstream_SOUTH.is_valid}]} ] \
+    [subst  {simulator::[format {tb_top.vif_downstream_SOUTH.credits[1:0]}]} ] \
+    [subst  {simulator::[format {tb_top.vif_downstream_SOUTH.is_allocatable[1:0]}]} ]
+group using {EAST downstream}
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+    [subst  {simulator::[format {tb_top.vif_downstream_EAST.data}]} ] \
+    [subst  {simulator::[format {tb_top.vif_downstream_EAST.is_valid}]} ] \
+    [subst  {simulator::[format {tb_top.vif_downstream_EAST.credits[1:0]}]} ] \
+    [subst  {simulator::[format {tb_top.vif_downstream_EAST.is_allocatable[1:0]}]} ]
+group using {LOCAL upstream}
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+    [subst  {simulator::[format {tb_top.vif_upstream_LOCAL.data}]} ] \
+    [subst  {simulator::[format {tb_top.vif_upstream_LOCAL.is_valid}]} ] \
+    [subst  {simulator::[format {tb_top.vif_upstream_LOCAL.credits[1:0]}]} ] \
+    [subst  {simulator::[format {tb_top.vif_upstream_LOCAL.is_allocatable[1:0]}]} ]
+group using {NORTH upstream}
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+    [subst  {simulator::[format {tb_top.vif_upstream_NORTH.data}]} ] \
+    [subst  {simulator::[format {tb_top.vif_upstream_NORTH.is_valid}]} ] \
+    [subst  {simulator::[format {tb_top.vif_upstream_NORTH.credits[1:0]}]} ] \
+    [subst  {simulator::[format {tb_top.vif_upstream_NORTH.is_allocatable[1:0]}]} ]
+group using {WEST upstream}
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+    [subst  {simulator::[format {tb_top.vif_upstream_WEST.data}]} ] \
+    [subst  {simulator::[format {tb_top.vif_upstream_WEST.is_valid}]} ] \
+    [subst  {simulator::[format {tb_top.vif_upstream_WEST.credits[1:0]}]} ] \
+    [subst  {simulator::[format {tb_top.vif_upstream_WEST.is_allocatable[1:0]}]} ]
+group using {SOUTH upstream}
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+    [subst  {simulator::[format {tb_top.vif_upstream_SOUTH.data}]} ] \
+    [subst  {simulator::[format {tb_top.vif_upstream_SOUTH.is_valid}]} ] \
+    [subst  {simulator::[format {tb_top.vif_upstream_SOUTH.credits[1:0]}]} ] \
+    [subst  {simulator::[format {tb_top.vif_upstream_SOUTH.is_allocatable[1:0]}]} ]
+group using {EAST upstream}
+group set -overlay 0
+group set -comment {}
+group clear 0 end
+
+group insert \
+    [subst  {simulator::[format {tb_top.vif_upstream_EAST.data}]} ] \
+    [subst  {simulator::[format {tb_top.vif_upstream_EAST.is_valid}]} ] \
+    [subst  {simulator::[format {tb_top.vif_upstream_EAST.credits[1:0]}]} ] \
+    [subst  {simulator::[format {tb_top.vif_upstream_EAST.is_allocatable[1:0]}]} ]
 
 #
 # Mnemonic Maps
@@ -53,10 +166,10 @@ if {[catch {window new WatchList -name "Design Browser 1" -geometry 1920x882+0+2
 }
 window target "Design Browser 1" on
 browser using {Design Browser 1}
-browser set -scope [subst  {simulator::[format {tb_top.r2r_downstream_LOCAL}]} ]
+browser set -scope [subst  {simulator::[format {tb_top.vif_upstream_EAST}]} ]
 browser set \
     -signalsort name
-browser yview see [subst  {simulator::[format {tb_top.r2r_downstream_LOCAL}]} ]
+browser yview see [subst  {simulator::[format {tb_top.vif_upstream_EAST}]} ]
 browser timecontrol set -lock 0
 
 #
@@ -85,72 +198,316 @@ set id [waveform add -signals [subst  {
 set id [waveform add -signals [subst  {
 	{simulator::[format {tb_top.error_o[4:0]}]}
 	} ]]
+waveform hierarchy collapse $id
 set id [waveform add -signals [subst  {
 	{simulator::[format {tb_top.rst_n}]}
 	} ]]
 set id [waveform add -signals [subst  {
 	{simulator::[format {tb_top.clk}]}
 	} ]]
-set id [waveform add -signals [subst  {
-	{simulator::[format {tb_top.r2r_downstream_LOCAL.data}]}
-	} ]]
-waveform format $id -color #ff9900 -namecolor #ff9900
-set id [waveform add -signals [subst  {
-	{simulator::[format {tb_top.r2r_downstream_LOCAL.is_valid}]}
-	} ]]
-waveform format $id -color #ff9900 -namecolor #ff9900
-set id [waveform add -signals [subst  {
-	{simulator::[format {tb_top.r2r_downstream_LOCAL.credits[1:0]}]}
-	} ]]
-waveform format $id -color #ff9900 -namecolor #ff9900
-set id [waveform add -signals [subst  {
-	{simulator::[format {tb_top.r2r_downstream_LOCAL.is_allocatable[1:0]}]}
-	} ]]
-waveform format $id -color #ff9900 -namecolor #ff9900
-set id [waveform add -signals [subst  {
-	{simulator::[format {tb_top.vif_upstream_SOUTH.data}]}
-	} ]]
-waveform format $id -color #0099ff -namecolor #0099ff
-set id [waveform add -signals [subst  {
-	{simulator::[format {tb_top.vif_upstream_SOUTH.is_valid}]}
-	} ]]
-waveform format $id -color #0099ff -namecolor #0099ff
-set id [waveform add -signals [subst  {
-	{simulator::[format {tb_top.vif_upstream_SOUTH.credits[1:0]}]}
-	} ]]
-waveform format $id -color #0099ff -namecolor #0099ff
-set id [waveform add -signals [subst  {
-	{simulator::[format {tb_top.vif_upstream_SOUTH.is_allocatable[1:0]}]}
-	} ]]
-waveform format $id -color #0099ff -namecolor #0099ff
-set id [waveform add -signals [subst  {
-	{simulator::[format {tb_top.vif_upstream_WEST.data}]}
-	} ]]
-waveform format $id -color #ff00ff -namecolor #ff00ff
-set id [waveform add -signals [subst  {
-	{simulator::[format {tb_top.vif_upstream_WEST.is_valid}]}
-	} ]]
-waveform format $id -color #ff00ff -namecolor #ff00ff
-set id [waveform add -signals [subst  {
-	{simulator::[format {tb_top.vif_upstream_WEST.credits[1:0]}]}
-	} ]]
-waveform format $id -color #ff00ff -namecolor #ff00ff
-set id [waveform add -signals [subst  {
-	{simulator::[format {tb_top.vif_upstream_WEST.is_allocatable[1:0]}]}
-	} ]]
-waveform format $id -color #ff00ff -namecolor #ff00ff
 
-waveform xview limits 0 125000ps
+set groupId0 [waveform add -groups {{LOCAL downstream}}]
+waveform format $groupId0 -namecolor #ff0000
+set gpGlist0 [waveform hierarchy contents $groupId0]
+set gpID0 [lindex $gpGlist0 0]
+foreach {name attrs} [subst  {
+    {simulator::[format {tb_top.vif_downstream_LOCAL.data}]} {-color #ff0000 -namecolor #ff0000}
+    {simulator::[format {tb_top.vif_downstream_LOCAL.is_valid}]} {-color #ff0000 -namecolor #ff0000}
+    {simulator::[format {tb_top.vif_downstream_LOCAL.credits[1:0]}]} {-color #ff0000 -namecolor #ff0000}
+    {simulator::[format {tb_top.vif_downstream_LOCAL.is_allocatable[1:0]}]} {-color #ff0000 -namecolor #ff0000}
+}] childcmds {
+    {}
+    {}
+    {}
+    {}
+} {
+    set expected [ join [waveform signals -format fullpath $gpID0] ]
+    if {[string equal $name $expected] || $name == "cdivider"} {
+        if {$attrs != ""} {
+            eval waveform format $gpID0 $attrs
+        }
+        if { $childcmds != ""} {
+            eval $childcmds
+        }
+    }
+    set gpGlist0 [lrange $gpGlist0 1 end]
+    set gpID0 [lindex $gpGlist0 0]
+}
+
+
+set groupId0 [waveform add -groups {{NORTH downstream}}]
+waveform format $groupId0 -namecolor #ff00ff
+set gpGlist0 [waveform hierarchy contents $groupId0]
+set gpID0 [lindex $gpGlist0 0]
+foreach {name attrs} [subst  {
+    {simulator::[format {tb_top.vif_downstream_NORTH.data}]} {-color #ff00ff -namecolor #ff00ff}
+    {simulator::[format {tb_top.vif_downstream_NORTH.is_valid}]} {-color #ff00ff -namecolor #ff00ff}
+    {simulator::[format {tb_top.vif_downstream_NORTH.credits[1:0]}]} {-color #ff00ff -namecolor #ff00ff}
+    {simulator::[format {tb_top.vif_downstream_NORTH.is_allocatable[1:0]}]} {-color #ff00ff -namecolor #ff00ff}
+}] childcmds {
+    {}
+    {}
+    {}
+    {
+        set id $gpID0
+        waveform hierarchy collapse $id
+    }
+} {
+    set expected [ join [waveform signals -format fullpath $gpID0] ]
+    if {[string equal $name $expected] || $name == "cdivider"} {
+        if {$attrs != ""} {
+            eval waveform format $gpID0 $attrs
+        }
+        if { $childcmds != ""} {
+            eval $childcmds
+        }
+    }
+    set gpGlist0 [lrange $gpGlist0 1 end]
+    set gpID0 [lindex $gpGlist0 0]
+}
+waveform hierarchy collapse $groupId0
+
+
+set groupId0 [waveform add -groups {{WEST downstream}}]
+waveform format $groupId0 -namecolor #ffff00
+set gpGlist0 [waveform hierarchy contents $groupId0]
+set gpID0 [lindex $gpGlist0 0]
+foreach {name attrs} [subst  {
+    {simulator::[format {tb_top.vif_downstream_WEST.data}]} {-color #ffff00 -namecolor #ffff00}
+    {simulator::[format {tb_top.vif_downstream_WEST.is_valid}]} {-color #ffff00 -namecolor #ffff00}
+    {simulator::[format {tb_top.vif_downstream_WEST.credits[1:0]}]} {-color #ffff00 -namecolor #ffff00}
+    {simulator::[format {tb_top.vif_downstream_WEST.is_allocatable[1:0]}]} {-color #ffff00 -namecolor #ffff00}
+}] childcmds {
+    {}
+    {}
+    {}
+    {}
+} {
+    set expected [ join [waveform signals -format fullpath $gpID0] ]
+    if {[string equal $name $expected] || $name == "cdivider"} {
+        if {$attrs != ""} {
+            eval waveform format $gpID0 $attrs
+        }
+        if { $childcmds != ""} {
+            eval $childcmds
+        }
+    }
+    set gpGlist0 [lrange $gpGlist0 1 end]
+    set gpID0 [lindex $gpGlist0 0]
+}
+
+
+set groupId0 [waveform add -groups {{SOUTH downstream}}]
+waveform format $groupId0 -namecolor #0099ff
+set gpGlist0 [waveform hierarchy contents $groupId0]
+set gpID0 [lindex $gpGlist0 0]
+foreach {name attrs} [subst  {
+    {simulator::[format {tb_top.vif_downstream_SOUTH.data}]} {-color #0099ff -namecolor #0099ff}
+    {simulator::[format {tb_top.vif_downstream_SOUTH.is_valid}]} {-color #0099ff -namecolor #0099ff}
+    {simulator::[format {tb_top.vif_downstream_SOUTH.credits[1:0]}]} {-color #0099ff -namecolor #0099ff}
+    {simulator::[format {tb_top.vif_downstream_SOUTH.is_allocatable[1:0]}]} {-color #0099ff -namecolor #0099ff}
+}] childcmds {
+    {}
+    {}
+    {}
+    {}
+} {
+    set expected [ join [waveform signals -format fullpath $gpID0] ]
+    if {[string equal $name $expected] || $name == "cdivider"} {
+        if {$attrs != ""} {
+            eval waveform format $gpID0 $attrs
+        }
+        if { $childcmds != ""} {
+            eval $childcmds
+        }
+    }
+    set gpGlist0 [lrange $gpGlist0 1 end]
+    set gpID0 [lindex $gpGlist0 0]
+}
+
+
+set groupId0 [waveform add -groups {{EAST downstream}}]
+waveform format $groupId0 -namecolor #9900ff
+set gpGlist0 [waveform hierarchy contents $groupId0]
+set gpID0 [lindex $gpGlist0 0]
+foreach {name attrs} [subst  {
+    {simulator::[format {tb_top.vif_downstream_EAST.data}]} {-color #9900ff -namecolor #9900ff}
+    {simulator::[format {tb_top.vif_downstream_EAST.is_valid}]} {-color #9900ff -namecolor #9900ff}
+    {simulator::[format {tb_top.vif_downstream_EAST.credits[1:0]}]} {-color #9900ff -namecolor #9900ff}
+    {simulator::[format {tb_top.vif_downstream_EAST.is_allocatable[1:0]}]} {-color #9900ff -namecolor #9900ff}
+}] childcmds {
+    {}
+    {}
+    {}
+    {}
+} {
+    set expected [ join [waveform signals -format fullpath $gpID0] ]
+    if {[string equal $name $expected] || $name == "cdivider"} {
+        if {$attrs != ""} {
+            eval waveform format $gpID0 $attrs
+        }
+        if { $childcmds != ""} {
+            eval $childcmds
+        }
+    }
+    set gpGlist0 [lrange $gpGlist0 1 end]
+    set gpID0 [lindex $gpGlist0 0]
+}
+waveform hierarchy collapse $groupId0
+
+
+set groupId0 [waveform add -groups {{LOCAL upstream}}]
+waveform format $groupId0 -namecolor #ff9900
+set gpGlist0 [waveform hierarchy contents $groupId0]
+set gpID0 [lindex $gpGlist0 0]
+foreach {name attrs} [subst  {
+    {simulator::[format {tb_top.vif_upstream_LOCAL.data}]} {-color #ff9900 -namecolor #ff9900}
+    {simulator::[format {tb_top.vif_upstream_LOCAL.is_valid}]} {-color #ff9900 -namecolor #ff9900}
+    {simulator::[format {tb_top.vif_upstream_LOCAL.credits[1:0]}]} {-color #ff9900 -namecolor #ff9900}
+    {simulator::[format {tb_top.vif_upstream_LOCAL.is_allocatable[1:0]}]} {-color #ff9900 -namecolor #ff9900}
+}] childcmds {
+    {}
+    {}
+    {}
+    {}
+} {
+    set expected [ join [waveform signals -format fullpath $gpID0] ]
+    if {[string equal $name $expected] || $name == "cdivider"} {
+        if {$attrs != ""} {
+            eval waveform format $gpID0 $attrs
+        }
+        if { $childcmds != ""} {
+            eval $childcmds
+        }
+    }
+    set gpGlist0 [lrange $gpGlist0 1 end]
+    set gpID0 [lindex $gpGlist0 0]
+}
+
+
+set groupId0 [waveform add -groups {{NORTH upstream}}]
+waveform format $groupId0 -namecolor #ff0099
+set gpGlist0 [waveform hierarchy contents $groupId0]
+set gpID0 [lindex $gpGlist0 0]
+foreach {name attrs} [subst  {
+    {simulator::[format {tb_top.vif_upstream_NORTH.data}]} {-color #ff0099 -namecolor #ff0099}
+    {simulator::[format {tb_top.vif_upstream_NORTH.is_valid}]} {-color #ff0099 -namecolor #ff0099}
+    {simulator::[format {tb_top.vif_upstream_NORTH.credits[1:0]}]} {-color #ff0099 -namecolor #ff0099}
+    {simulator::[format {tb_top.vif_upstream_NORTH.is_allocatable[1:0]}]} {-color #ff0099 -namecolor #ff0099}
+}] childcmds {
+    {}
+    {}
+    {}
+    {}
+} {
+    set expected [ join [waveform signals -format fullpath $gpID0] ]
+    if {[string equal $name $expected] || $name == "cdivider"} {
+        if {$attrs != ""} {
+            eval waveform format $gpID0 $attrs
+        }
+        if { $childcmds != ""} {
+            eval $childcmds
+        }
+    }
+    set gpGlist0 [lrange $gpGlist0 1 end]
+    set gpID0 [lindex $gpGlist0 0]
+}
+waveform hierarchy collapse $groupId0
+
+
+set groupId0 [waveform add -groups {{WEST upstream}}]
+waveform format $groupId0 -namecolor #99ff00
+set gpGlist0 [waveform hierarchy contents $groupId0]
+set gpID0 [lindex $gpGlist0 0]
+foreach {name attrs} [subst  {
+    {simulator::[format {tb_top.vif_upstream_WEST.data}]} {-color #99ff00 -namecolor #99ff00}
+    {simulator::[format {tb_top.vif_upstream_WEST.is_valid}]} {-color #99ff00 -namecolor #99ff00}
+    {simulator::[format {tb_top.vif_upstream_WEST.credits[1:0]}]} {-color #99ff00 -namecolor #99ff00}
+    {simulator::[format {tb_top.vif_upstream_WEST.is_allocatable[1:0]}]} {-color #99ff00 -namecolor #99ff00}
+}] childcmds {
+    {}
+    {}
+    {}
+    {}
+} {
+    set expected [ join [waveform signals -format fullpath $gpID0] ]
+    if {[string equal $name $expected] || $name == "cdivider"} {
+        if {$attrs != ""} {
+            eval waveform format $gpID0 $attrs
+        }
+        if { $childcmds != ""} {
+            eval $childcmds
+        }
+    }
+    set gpGlist0 [lrange $gpGlist0 1 end]
+    set gpID0 [lindex $gpGlist0 0]
+}
+
+
+set groupId0 [waveform add -groups {{SOUTH upstream}}]
+waveform format $groupId0 -namecolor #00ffff
+set gpGlist0 [waveform hierarchy contents $groupId0]
+set gpID0 [lindex $gpGlist0 0]
+foreach {name attrs} [subst  {
+    {simulator::[format {tb_top.vif_upstream_SOUTH.data}]} {-color #00ffff -namecolor #00ffff}
+    {simulator::[format {tb_top.vif_upstream_SOUTH.is_valid}]} {-color #00ffff -namecolor #00ffff}
+    {simulator::[format {tb_top.vif_upstream_SOUTH.credits[1:0]}]} {-color #00ffff -namecolor #00ffff}
+    {simulator::[format {tb_top.vif_upstream_SOUTH.is_allocatable[1:0]}]} {-color #00ffff -namecolor #00ffff}
+}] childcmds {
+    {}
+    {}
+    {}
+    {}
+} {
+    set expected [ join [waveform signals -format fullpath $gpID0] ]
+    if {[string equal $name $expected] || $name == "cdivider"} {
+        if {$attrs != ""} {
+            eval waveform format $gpID0 $attrs
+        }
+        if { $childcmds != ""} {
+            eval $childcmds
+        }
+    }
+    set gpGlist0 [lrange $gpGlist0 1 end]
+    set gpID0 [lindex $gpGlist0 0]
+}
+
+
+set groupId0 [waveform add -groups {{EAST upstream}}]
+waveform format $groupId0 -namecolor #0000ff
+set gpGlist0 [waveform hierarchy contents $groupId0]
+set gpID0 [lindex $gpGlist0 0]
+foreach {name attrs} [subst  {
+    {simulator::[format {tb_top.vif_upstream_EAST.data}]} {-color #0000ff -namecolor #0000ff}
+    {simulator::[format {tb_top.vif_upstream_EAST.is_valid}]} {-color #0000ff -namecolor #0000ff}
+    {simulator::[format {tb_top.vif_upstream_EAST.credits[1:0]}]} {-color #0000ff -namecolor #0000ff}
+    {simulator::[format {tb_top.vif_upstream_EAST.is_allocatable[1:0]}]} {-color #0000ff -namecolor #0000ff}
+}] childcmds {
+    {}
+    {}
+    {}
+    {}
+} {
+    set expected [ join [waveform signals -format fullpath $gpID0] ]
+    if {[string equal $name $expected] || $name == "cdivider"} {
+        if {$attrs != ""} {
+            eval waveform format $gpID0 $attrs
+        }
+        if { $childcmds != ""} {
+            eval $childcmds
+        }
+    }
+    set gpGlist0 [lrange $gpGlist0 1 end]
+    set gpID0 [lindex $gpGlist0 0]
+}
+waveform hierarchy collapse $groupId0
+
+
+waveform xview limits 0 1735000ps
 
 #
 # Waveform Window Links
 #
-
-#
-# Console windows
-#
-console set -windowname Console
-window geometry Console 730x250+261+564
 
 #
 # Layout selection
