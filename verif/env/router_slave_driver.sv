@@ -7,6 +7,7 @@ class router_slave_driver extends uvm_driver;
     int pending_credits[2];     // Counts the number of credits that need to be sent to DUT
     bit pending_allocatable[2]; // Knows if TAIL or HEADTAIL flit is passed, to drive the is_allocatable signal
     bit pending_head[2];        // Tells if HEAD or HEADTAIL flit is received and its packet delay is not applied yet
+    bit credit_hold[2];         // Set by the test: no credits/is_allocatable for this VC until released (kept through reset)
 
     // End-of-test mechanism
     uvm_phase run_ph;     // Run phase handle (for raise/drop objections)
@@ -99,6 +100,9 @@ class router_slave_driver extends uvm_driver;
                 // Per-flit delay: applied before every credit
                 int delay = $urandom_range(cfg.min_flit_delay[vc_id], cfg.max_flit_delay[vc_id]);
 
+                // VC held by the test: keep it occupied until it is released
+                while (credit_hold[vc_id]) @(vif.slave_cb);
+
                 // Per-packet delay: applied once, before the first credit of a packet
                 if (pending_head[vc_id]) begin
                     delay += $urandom_range(cfg.min_pkt_delay[vc_id], cfg.max_pkt_delay[vc_id]);
@@ -144,5 +148,16 @@ class router_slave_driver extends uvm_driver;
         if (!obj_raised || !nothing_pending()) return;
         run_ph.drop_objection(this, "SLV: all credits returned");
         obj_raised = 0;
+    endfunction
+
+    // Test control: keep a VC occupied (no credits, no is_allocatable) until released
+    function void hold_vc(vc_class_t vc_id);
+        credit_hold[vc_id] = 1'b1;
+        `uvm_info(get_type_name(), $sformatf("Holding VC %s", vc_id.name()), UVM_HIGH)
+    endfunction
+
+    function void release_vc(vc_class_t vc_id);
+        credit_hold[vc_id] = 1'b0;
+        `uvm_info(get_type_name(), $sformatf("Releasing VC %s", vc_id.name()), UVM_HIGH)
     endfunction
 endclass

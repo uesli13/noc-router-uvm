@@ -205,6 +205,29 @@ class router_base_test extends uvm_test;
         endcase
     endfunction
 
+    // Minimal output ports from the DUT towards a destination (LOCAL if the destination is the DUT itself)
+    function void minimal_ports(int xd, int yd, output port_t ports[$]);
+        if (xd < dut_x) ports.push_back(WEST);
+        if (xd > dut_x) ports.push_back(EAST);
+        if (yd < dut_y) ports.push_back(SOUTH);
+        if (yd > dut_y) ports.push_back(NORTH);
+        if (ports.size() == 0) ports.push_back(LOCAL);
+    endfunction
+
+    // Preload that occupies the ADAPTIVE VC of an output port:
+    // its destination has this port as its only minimal port, and it is sent from the first legal input
+    function bit preload_for(port_t out, output port_t src, output int xd, output int yd);
+        out_dest(out, xd, yd); // For LOCAL this is the DUT itself
+
+        for (int p = 0; p < PORT_NUM; p++)
+            if (is_legal(port_t'(p), ADAPTIVE, xd, yd)) begin
+                src = port_t'(p);
+                return 1;
+            end
+
+        return 0; // No input can send to this output
+    endfunction
+
     // Wait untill all sent packets exited the DUT and all credits have been sent from DUT and agents 
     task wait_dut_idle(int unsigned n_expected_out);
         wait (env.sb.n_pkts_out == n_expected_out);

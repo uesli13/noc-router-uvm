@@ -86,9 +86,9 @@ XRUN_FLAGS += $(PLUSARGS)
 
 # Tests that must pass
 REGRESS_TESTS = router_sanity_test \
-                router_packet_test \
-                router_multi_packet_test \
-#                 router_contention_test \
+				router_packet_test \
+				router_multi_packet_test \
+				router_contention_test \
 				router_vc_demotion_test
 
 # Tests that fail on purpose for now (illegal stimulus, fail on purpose)
@@ -100,7 +100,8 @@ LOG_DIR = logs
 
 # Tests that are position-independent: run at every DUT position
 POS_TESTS = router_port_sweep_test \
-			router_contention_sweep_test
+			router_contention_sweep_test \
+			router_vc_demotion_sweep_test
 
 
 # DUT positions as x_y
