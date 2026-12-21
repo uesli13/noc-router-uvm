@@ -31,6 +31,10 @@ class router_base_test extends uvm_test;
     virtual function void build_phase(uvm_phase phase);
         super.build_phase(phase);
 
+        // Transaction recording for SimVision (off by default, it slows down the simulation)
+        if ($test$plusargs("TR_RECORD"))
+            uvm_config_db#(int)::set(this, "*", "recording_detail", UVM_FULL);
+
         env = router_env::type_id::create("env", this);
 
         if(!uvm_config_db#(int)::get(this, "", "DUT_X_CUR", dut_x) ||
