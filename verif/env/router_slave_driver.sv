@@ -70,6 +70,12 @@ class router_slave_driver extends uvm_driver;
                 // Increase the credits counter
                 pending_credits[int'(f.vc_id)]++;
 
+                // The DUT must never send more flits than the free slots of the VC
+                if (pending_credits[int'(f.vc_id)] > VC_DEPTH)
+                    `uvm_error("SLV_CRED_OVF", $sformatf(
+                        "DUT sent a flit without credit on %s / VC %0d (%0d flits, VC_DEPTH=%0d)",
+                        cfg.port_id.name(), f.vc_id, pending_credits[int'(f.vc_id)], VC_DEPTH))
+
                 if (f.flit_label == HEAD || f.flit_label == HEADTAIL) begin
                     // New packet, so the packet delay has to be applied before its first credit
                     pending_head[f.vc_id] = 1'b1;
