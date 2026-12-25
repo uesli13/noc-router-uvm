@@ -77,6 +77,13 @@ class router_slave_driver extends uvm_driver;
                         cfg.port_id.name(), f.vc_id, pending_credits[int'(f.vc_id)], VC_DEPTH))
 
                 if (f.flit_label == HEAD || f.flit_label == HEADTAIL) begin
+
+                    // The DUT must not reuse a VC before is_allocatable is returned
+                    if (pending_allocatable[f.vc_id])
+                        `uvm_error("SLV_VC_REUSE", $sformatf(
+                            "DUT sent a new packet on %s / VC %0d before is_allocatable was returned",
+                            cfg.port_id.name(), f.vc_id))
+
                     // New packet, so the packet delay has to be applied before its first credit
                     pending_head[f.vc_id] = 1'b1;
                 end
