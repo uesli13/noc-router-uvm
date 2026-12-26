@@ -48,6 +48,10 @@ class router_port_sweep_test extends router_base_test;
         else
             `uvm_info(get_type_name(), $sformatf("Sweep at (%0d,%0d): %0d packets sent",
                       dut_x, dut_y, n_sent), UVM_LOW)
-    endfunction
+
+        if (master_demotions() != 0)
+            `uvm_error("SWEEP_MASTER_DEMOTION", $sformatf("%0d packets were demoted by the master, their ADAPTIVE combination was not tested",
+                       master_demotions()))
+            endfunction
 
 endclass

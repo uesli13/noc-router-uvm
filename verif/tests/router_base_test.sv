@@ -245,4 +245,11 @@ class router_base_test extends uvm_test;
                 #(CLK_PERIOD);
     endtask
 
+    // Packets demoted by the master agents, before entering the DUT
+    function int unsigned master_demotions();
+        master_demotions = 0;
+        foreach (env.master_agents[i])
+            master_demotions += env.master_agents[i].master_drv.n_demoted;
+    endfunction
+
 endclass

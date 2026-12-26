@@ -90,5 +90,8 @@ class router_contention_sweep_test extends router_base_test;
         else
             `uvm_info(get_type_name(), $sformatf("Contention sweep at (%0d,%0d): %0d/%0d scenarios with contention, %0d demoted",
                       dut_x, dut_y, n_contended, n_scenarios, env.sb.n_demoted), UVM_LOW)
+        
+        if (master_demotions() != 0)
+            `uvm_error("SWEEP_MASTER_DEMOTION", $sformatf("%0d packets were demoted by the master, their ADAPTIVE combination was not tested", master_demotions()))
     endfunction
 endclass

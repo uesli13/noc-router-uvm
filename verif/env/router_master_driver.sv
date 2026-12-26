@@ -14,6 +14,7 @@ class router_master_driver extends uvm_driver #(router_seq_item);
     bit    ready_to_send; // Tells if there are available VCs in the DUT to receive the current flit
     bit    open_packet;   // Tells if there's an ongoing packet transaction (HEAD is sent but not TAIL yet)
     flit_t current_flit;  // Holds the transaction's flit
+    int unsigned n_demoted; // Packets sent on ESCAPE by this driver, although ADAPTIVE was requested
 
     function new(string name = "router_master_driver", uvm_component parent = null);
         super.new(name, parent);
@@ -142,6 +143,9 @@ class router_master_driver extends uvm_driver #(router_seq_item);
             end
             else if(f.vc_id == ADAPTIVE && vc_credits[ESCAPE] > 0 && (cfg.ignore_allocatable || is_vc_allocatable[ESCAPE])) begin
                 f.vc_id = ESCAPE;
+                n_demoted++;
+                `uvm_info(get_type_name(), $sformatf("ADAPTIVE->ESCAPE before entering the DUT: %s",
+                    req.convert2string()), UVM_MEDIUM)
                 return 1'b1;
             end
         end
@@ -196,4 +200,11 @@ class router_master_driver extends uvm_driver #(router_seq_item);
         return 1;
     endfunction
 
+
+    virtual function void report_phase(uvm_phase phase);
+        super.report_phase(phase);
+        if(n_demoted > 0) begin
+            `uvm_info(get_type_name(), $sformatf("%0d packet(s) demoted by the master", n_demoted), UVM_LOW)
+        end
+    endfunction
 endclass
