@@ -16,6 +16,8 @@ class router_master_driver extends uvm_driver #(router_seq_item);
     flit_t current_flit;  // Holds the transaction's flit
     int unsigned n_demoted; // Packets sent on ESCAPE by this driver, although ADAPTIVE was requested
 
+    int dut_x; // DUT's x position in the mesh, needed to know if a demotion is legal
+
     function new(string name = "router_master_driver", uvm_component parent = null);
         super.new(name, parent);
     endfunction
@@ -24,6 +26,9 @@ class router_master_driver extends uvm_driver #(router_seq_item);
         super.build_phase(phase);
         if(!uvm_config_db#(router_agent_config)::get(this, "", "cfg", cfg))
             `uvm_fatal(get_type_name(), "[NOCFG] Failed to get agent configuration object from config_db")
+
+        if(!uvm_config_db#(int)::get(this, "", "DUT_X_CUR", dut_x))
+            `uvm_fatal(get_type_name(), "Missing DUT coordinates in config_db")
 
         vif = cfg.vif;
     endfunction
@@ -134,6 +139,14 @@ class router_master_driver extends uvm_driver #(router_seq_item);
         end // end forever
     endtask
 
+    // Can this packet arrive at this port on ESCAPE?
+    // With XY routing, a packet moves in Y only after X is done
+    function bit escape_allowed(flit_t f);
+        if (cfg.port_id inside {NORTH, SOUTH})
+            return f.data.head_data.x_dest == dut_x;
+        return 1;
+    endfunction
+        
     // Helper function that checks if there are available VCs to receive the given flit
     function bit check_and_assign_vc(ref flit_t f);
         if(f.flit_label inside {HEAD, HEADTAIL}) begin
@@ -141,7 +154,7 @@ class router_master_driver extends uvm_driver #(router_seq_item);
                (f.vc_id == ESCAPE   && vc_credits[ESCAPE]   > 0 && (cfg.ignore_allocatable || is_vc_allocatable[ESCAPE]))) begin
                 return 1'b1;
             end
-            else if(f.vc_id == ADAPTIVE && vc_credits[ESCAPE] > 0 && (cfg.ignore_allocatable || is_vc_allocatable[ESCAPE])) begin
+            else if(f.vc_id == ADAPTIVE && vc_credits[ESCAPE] > 0 && escape_allowed(f) && (cfg.ignore_allocatable || is_vc_allocatable[ESCAPE])) begin
                 f.vc_id = ESCAPE;
                 n_demoted++;
                 `uvm_info(get_type_name(), $sformatf("ADAPTIVE->ESCAPE before entering the DUT: %s",
